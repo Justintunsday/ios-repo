@@ -16,19 +16,19 @@
   },
   {
     "package": "opencode",
-    "version": "2.2.5-6",
-    "file": "opencode_2.2.5-6_iphoneos-arm64.deb",
+    "version": "2.4.3-1",
+    "file": "opencode_2.4.3-1_iphoneos-arm64.deb",
     "architecture": "iphoneos-arm64",
-    "bytes": 30796480,
-    "sha256": "8a1a3112729f7179f04594cb24dac889b2438a5fe4a26d32d2f7c3750c6dc970",
+    "bytes": 31955872,
+    "sha256": "a74eb17926f854bca1b9a48b3460849f2612cd001796b6d6989eb14165524914",
     "title": "OpenCode",
     "category": "Coding assistant",
     "description": "Full terminal interface with the bundled OpenCode iOS skill and bridge setup.",
     "installation_device_verified": false,
-    "source_url": "https://github.com/Justintunsday/opencode-ios/releases/download/v2.2.5-ios.6-node26/OpenCode-iOS-rootless-node26.deb",
-    "source_commit": "deb21deca5c430869ef98ae5e472d004481c680e",
-    "assembly_workflow_run": 42241639200,
-    "url": "https://github.com/Justintunsday/ios-repo/releases/download/packages-2026.11.06.2/opencode_2.2.5-6_iphoneos-arm64.deb"
+    "source_url": "https://github.com/Justintunsday/opencode-ios/releases/download/v2.4.3-ios.1-node26/OpenCode-iOS-rootless-node26.deb",
+    "source_commit": "2109693bdcd8240450fe4c0931d23d364a656bf6",
+    "assembly_workflow_run": 46754527621,
+    "url": "https://github.com/Justintunsday/ios-repo/releases/download/packages-2026.12.02.1/opencode_2.4.3-1_iphoneos-arm64.deb"
   },
   {
     "package": "io.github.justintunsday.iosremotebridge",

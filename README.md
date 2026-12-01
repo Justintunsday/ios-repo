@@ -12,7 +12,7 @@ a strict `signed-by` APT source. No `[trusted=yes]` override is needed for that 
 | Package | Version | Purpose |
 | --- | --- | --- |
 | `node26` | `26.13.0-2` | Standalone Node.js runtime; npm/npx are not bundled. |
-| `opencode` | `2.2.5-6` | OpenCode's terminal interface, bundled skill and exact Node runtime dependency. |
+| `opencode` | `2.4.3-1` | OpenCode's terminal interface, bundled skill and exact Node runtime dependency. |
 | `io.github.justintunsday.iosremotebridge` | `0.1.0~dev+repo.20261106.3` | Native screen capture, touch and bundled Computer Use skill; owner pairing/setup required. |
 | `ios-control-bridge` | `0.13.0+repo.1` | Control API: app management, system-service CLI, native helpers and portable skills. |
 
@@ -59,7 +59,7 @@ The complete skills, including references and agent metadata, are installed at:
 - `/var/jb/usr/lib/ios-control-bridge/skills/ios-control-bridge`
 
 Control API also retains its compatible copy of `ios-computer-use`. Choose one
-copy when configuring skill discovery. OpenCode v2.2.5 accepts skill directories
+copy when configuring skill discovery. OpenCode v2.4.3 accepts skill directories
 in its existing top-level `skills` array; see the package's `docs/IOS_BRIDGES.md`.
 Installation saves these resources in the package payload and does not modify
 personal skills, provider configuration or running services.
