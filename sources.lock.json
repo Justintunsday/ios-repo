@@ -22,11 +22,17 @@
     },
     {
       "package": "opencode",
-      "version": "2.4.3-1",
-      "url": "https://github.com/Justintunsday/opencode-ios/releases/download/v2.4.3-ios.1-node26/OpenCode-iOS-rootless-node26.deb",
-      "sha256": "a74eb17926f854bca1b9a48b3460849f2612cd001796b6d6989eb14165524914",
-      "source_commit": "2109693bdcd8240450fe4c0931d23d364a656bf6",
-      "assembly_workflow_run": 46754527621
+      "version": "2.4.3-2",
+      "url": "https://github.com/Justintunsday/ios-repo/releases/download/packages-2026.12.02.2/opencode_2.4.3-2_iphoneos-arm64.deb",
+      "sha256": "8687352751b8032479f1b4d3239e539d8b1111a8c2e6f33a34d82645cb6e1a77",
+      "source_commit": "8d0b5938cf38ba0e8f5957bc45ae925cbfea0d1c",
+      "base_url": "https://github.com/Justintunsday/opencode-ios/releases/download/v2.4.3-ios.1-node26/OpenCode-iOS-rootless-node26.deb",
+      "base_package_sha256": "a74eb17926f854bca1b9a48b3460849f2612cd001796b6d6989eb14165524914",
+      "base_assembly_workflow_run": 46754527621,
+      "cli_sha256": "12a595137c15a869995aea58549e46b96cfad6d974397c05f3d3b700b07d2014",
+      "default_skills": [
+        "mobile-use"
+      ]
     }
   ],
   "source_date_epoch": 1793978353

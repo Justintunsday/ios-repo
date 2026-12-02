@@ -12,7 +12,7 @@ a strict `signed-by` APT source. No `[trusted=yes]` override is needed for that 
 | Package | Version | Purpose |
 | --- | --- | --- |
 | `node26` | `26.13.0-2` | Standalone Node.js runtime; npm/npx are not bundled. |
-| `opencode` | `2.4.3-1` | OpenCode's terminal interface, bundled skill and exact Node runtime dependency. |
+| `opencode` | `2.4.3-2` | OpenCode's terminal interface with Mobile-use available by default and an exact Node runtime dependency. |
 | `io.github.justintunsday.iosremotebridge` | `0.1.0~dev+repo.20261106.3` | Native screen capture, touch and bundled Computer Use skill; owner pairing/setup required. |
 | `ios-control-bridge` | `0.13.0+repo.1` | Control API: app management, system-service CLI, native helpers and portable skills. |
 
@@ -30,6 +30,12 @@ workflow compiles its native helpers and optional tweaks from the pinned source.
 Publication validates package identity, checksums and signed APT indices before
 deploying the static repository to GitHub Pages. Device credentials and pairing
 files are not distribution inputs.
+
+For OpenCode 2.4.3-2, `scripts/stage_opencode_mobile.py` stages the CLI from
+the pinned 2.4.3-1 package and adds Mobile-use discovery. The OpenCode iOS
+assembler builds the final Debian package from that CLI and the bundled skill
+resources. The release's `package-report.json` records the package and file
+checksums.
 
 ## Compatibility and setup
 
@@ -55,14 +61,19 @@ existing installations can upgrade. OpenCode's package author is `opencode`.
 The complete skills, including references and agent metadata, are installed at:
 
 - `/var/jb/usr/lib/opencode/skills/opencode-ios`
+- `/var/jb/usr/lib/opencode/skills/mobile-use`
 - `/var/jb/usr/lib/iosremotebridge/skills/ios-computer-use`
 - `/var/jb/usr/lib/ios-control-bridge/skills/ios-control-bridge`
 
-Control API also retains its compatible copy of `ios-computer-use`. Choose one
-copy when configuring skill discovery. OpenCode v2.4.3 accepts skill directories
-in its existing top-level `skills` array; see the package's `docs/IOS_BRIDGES.md`.
-Installation saves these resources in the package payload and does not modify
-personal skills, provider configuration or running services.
+OpenCode discovers `mobile-use` by default for paired iPhone screen and input
+tasks. Start a fresh OpenCode process after upgrading. Device access uses the
+configured `iosremote` MCP server and existing iOSRemoteBridge pairing.
+
+For additional skills, OpenCode v2.4.3 accepts directories in its existing
+top-level `skills` array. Choose one visual skill for a given workflow if you
+also use the compatible `ios-computer-use` copy from a bridge package. See the
+package's `IOS_BRIDGES.md` for setup. The installation keeps all packaged skill
+resources under `/var/jb/usr/lib`.
 
 ## Publishing updates
 
