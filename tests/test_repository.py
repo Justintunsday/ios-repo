@@ -81,11 +81,13 @@ class RepositoryTests(unittest.TestCase):
 
     def test_package_index_hashes_and_depictions_are_consistent(self):
         site = self.root / "site"
-        build_site([self.item], self.config, self.packages, site)
-        self.assertEqual(verify(site, [self.item], self.config), 1)
+        catalog = [{**self.item, "source_device_verified": False}]
+        build_site(catalog, self.config, self.packages, site)
+        self.assertEqual(verify(site, catalog, self.config), 1)
         self.assertEqual(gzip.decompress((site / "Packages.gz").read_bytes()), (site / "Packages").read_bytes())
         self.assertIn("Example &lt;bridge&gt;", (site / "index.html").read_text())
-        self.assertTrue((site / "depictions/example-bridge.html").is_file())
+        depiction = (site / "depictions/example-bridge.html").read_text()
+        self.assertIn("on an iPhone is pending", depiction)
         release = fields((site / "Release").read_bytes())
         self.assertEqual(release["Components"], "main")
         self.assertIn("iphoneos-arm64", release["Architectures"].split())

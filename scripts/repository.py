@@ -76,7 +76,9 @@ def render(site, catalog, controls, config):
         package, title = item["package"], escape(item["title"])
         control = controls[package]
         depiction = "depictions/" + package + ".html"
-        rows.append(f'''<li class="package-row"><span class="package-icon tone-{index}">{escape(symbols[index % 4])}</span>
+        tone = 2 if package == "io.github.justintunsday.iosremotebridge.opencode" else index % len(symbols)
+        icon = f'<span class="package-icon tone-{tone}">{escape(symbols[tone])}</span>'
+        rows.append(f'''<li class="package-row">{icon}
 <div class="package-copy"><a class="package-name" href="{depiction}">{title}</a><p>{escape(item['description'])}</p><span class="category">{escape(item['category'])}</span></div>
 <a class="package-version" href="{depiction}">{escape(item['version'])}<span>Details</span></a></li>''')
         upstream = item.get("source_url") or "https://github.com/Justintunsday/" + ("ios-control-bridge" if package == "ios-control-bridge" else "iOSRemoteBridge")
@@ -84,10 +86,13 @@ def render(site, catalog, controls, config):
         if item.get("source_commit"):
             upstream += "/tree/" + item["source_commit"]
         note = "Respring once after installation to load the settings shim. Optional Siri/OpenCode setup is manual." if package == "ios-control-bridge" else ("Provision owner credentials and respring once. Remote access starts only after pairing and setup." if "iosremotebridge" in package else "Use the upstream setup guide after installation. Your own model account is required for OpenCode requests." if package == "opencode" else "Includes the iOS runtime and launcher; npm and npx are not bundled.")
-        verification = ("Package installation, iosctl capabilities and Siri language reading were verified on iPhone SE 2 with iOS 16.1.1."
-                        if item.get("installation_device_verified") else
-                        "Preview package. Source functionality was tested on iPhone SE 2 with iOS 16.1.1; this newly assembled package has not been installed as part of repository verification.")
-        detail = f'''<main class="detail"><a class="back" href="../">All packages</a><header><span class="package-icon tone-{index}">{escape(symbols[index % 4])}</span><h1>{title}</h1><p>{escape(item['description'])}</p></header>
+        if item.get("installation_device_verified"):
+            verification = "Package installation, iosctl capabilities and Siri language reading were verified on iPhone SE 2 with iOS 16.1.1."
+        elif item.get("source_device_verified", True):
+            verification = "Preview package. Source functionality was tested on iPhone SE 2 with iOS 16.1.1. Installation of this build is pending."
+        else:
+            verification = "Preview package. Testing this build alongside the main bridge on an iPhone is pending."
+        detail = f'''<main class="detail"><a class="back" href="../">All packages</a><header>{icon}<h1>{title}</h1><p>{escape(item['description'])}</p></header>
 <dl><div><dt>Version</dt><dd>{escape(item['version'])}</dd></div><div><dt>Architecture</dt><dd>iphoneos-arm64</dd></div><div><dt>Dependencies</dt><dd>{escape(control.get('Depends','None'))}</dd></div></dl>
 <p>{escape(note)}</p><p>{escape(verification)}</p>
 <div class="actions"><a class="button primary" href="../pool/{escape(item['file'])}">Download .deb</a><a class="button" href="{escape(upstream)}">Upstream source</a></div>

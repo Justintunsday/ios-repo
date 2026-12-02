@@ -35,5 +35,15 @@
       ]
     }
   ],
-  "source_date_epoch": 1793978353
+  "source_date_epoch": 1793978353,
+  "remote_bridge_opencode": {
+    "repository": "Justintunsday/iOSRemoteBridge",
+    "branch": "codex/opencode-mobile-use",
+    "commit": "d5a4cf067f584ff46c3d05f4f3fba60163400549",
+    "workflow_run": 46815608239,
+    "artifact": "ios-opencode-mobile-use-rootless-deb",
+    "package": "io.github.justintunsday.iosremotebridge.opencode",
+    "version": "0.1.0~dev",
+    "sha256": "fde72489e29d70d6db3a8822bf1f8ef95d0460c35f639ec5e3094a78f9dad08b"
+  }
 }

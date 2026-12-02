@@ -70,5 +70,25 @@
     "source_commit": "518301528fd8bccac779ccf73c4e27bf623ab7fb",
     "assembly_workflow_run": 42242097190,
     "url": "https://github.com/Justintunsday/ios-repo/releases/download/packages-2026.11.06.2/ios-control-bridge_0.13.0%2Brepo.1_iphoneos-arm64.deb"
+  },
+  {
+    "package": "io.github.justintunsday.iosremotebridge.opencode",
+    "version": "0.1.0~dev",
+    "file": "io.github.justintunsday.iosremotebridge.opencode_0.1.0.dev_iphoneos-arm64.deb",
+    "architecture": "iphoneos-arm64",
+    "bytes": 53028,
+    "sha256": "fde72489e29d70d6db3a8822bf1f8ef95d0460c35f639ec5e3094a78f9dad08b",
+    "title": "iOSRemoteBridge for OpenCode",
+    "category": "Screen control",
+    "description": "Paired screenshots and input for OpenCode's Mobile-use skill, with a dedicated iPhone service.",
+    "installation_device_verified": false,
+    "source_device_verified": false,
+    "source_commit": "d5a4cf067f584ff46c3d05f4f3fba60163400549",
+    "source_branch": "codex/opencode-mobile-use",
+    "assembly_workflow_run": 46815608239,
+    "bundled_skills": [
+      "mobile-use"
+    ],
+    "url": "https://github.com/Justintunsday/ios-repo/releases/download/packages-2026.12.02.3/io.github.justintunsday.iosremotebridge.opencode_0.1.0.dev_iphoneos-arm64.deb"
   }
 ]

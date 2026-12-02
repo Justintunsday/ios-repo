@@ -60,8 +60,10 @@ jobs:
           touch "$TEST_ROOT/status"
           printf 'deb [arch=iphoneos-arm64 signed-by=%s/repo-key.gpg] file:%s/_site ./\n' "$PWD" "$PWD" > "$TEST_ROOT/sources.list"
           sudo apt-get -o APT::Architecture=iphoneos-arm64 -o APT::Architectures::=iphoneos-arm64 -o Dir::Etc::sourcelist="$TEST_ROOT/sources.list" -o Dir::Etc::sourceparts="$TEST_ROOT/empty" -o Dir::State::lists="$TEST_ROOT/lists" -o Dir::State::status="$TEST_ROOT/status" -o Dir::Cache="$TEST_ROOT/cache" -o APT::Sandbox::User=root update
-          sudo apt-cache -o APT::Architecture=iphoneos-arm64 -o Dir::Etc::sourcelist="$TEST_ROOT/sources.list" -o Dir::Etc::sourceparts="$TEST_ROOT/empty" -o Dir::State::lists="$TEST_ROOT/lists" -o Dir::State::status="$TEST_ROOT/status" show node26 opencode io.github.justintunsday.iosremotebridge ios-control-bridge > "$TEST_ROOT/packages.txt"
-          test "$(grep -c '^Package:' "$TEST_ROOT/packages.txt")" = 4
+          mapfile -t PACKAGE_IDS < <(python -c 'import json; print(*(entry["package"] for entry in json.load(open("packages.json"))), sep="\n")')
+          test "${#PACKAGE_IDS[@]}" -gt 0
+          sudo apt-cache -o APT::Architecture=iphoneos-arm64 -o Dir::Etc::sourcelist="$TEST_ROOT/sources.list" -o Dir::Etc::sourceparts="$TEST_ROOT/empty" -o Dir::State::lists="$TEST_ROOT/lists" -o Dir::State::status="$TEST_ROOT/status" show "${PACKAGE_IDS[@]}" > "$TEST_ROOT/packages.txt"
+          diff -u <(printf '%s\n' "${PACKAGE_IDS[@]}" | sort) <(sed -n 's/^Package: //p' "$TEST_ROOT/packages.txt" | sort)
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

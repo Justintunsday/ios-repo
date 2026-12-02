@@ -15,6 +15,7 @@ a strict `signed-by` APT source. No `[trusted=yes]` override is needed for that 
 | `opencode` | `2.4.3-2` | OpenCode's terminal interface with Mobile-use available by default and an exact Node runtime dependency. |
 | `io.github.justintunsday.iosremotebridge` | `0.1.0~dev+repo.20261106.3` | Native screen capture, touch and bundled Computer Use skill; owner pairing/setup required. |
 | `ios-control-bridge` | `0.13.0+repo.1` | Control API: app management, system-service CLI, native helpers and portable skills. |
+| `io.github.justintunsday.iosremotebridge.opencode` | `0.1.0~dev` | Dedicated iPhone service for OpenCode Mobile-use with on-demand JPEG, input and its own pairing. |
 
 Packages use the `iphoneos-arm64` architecture and `/var/jb` prefix. The tested
 device is an iPhone SE (2nd generation) on iOS 16.1.1. Each package retains its
@@ -42,8 +43,8 @@ checksums.
 These are preview packages. Node.js and OpenCode retain their upstream firmware
 requirements. iOSRemoteBridge requires rootless iOS 16.1 or later; Control API
 is restricted to iOS 16.1.1. Only iPhone SE 2 / iOS 16.1.1 was used for the
-recorded source-functionality checks. This new four-package installation has not
-been performed as part of the repository publication.
+recorded source-functionality checks. Testing the dedicated OpenCode bridge
+alongside the main bridge on the same iPhone is pending.
 
 Respring once after installing the bridge tweaks. Installation does not respring
 automatically, configure model providers, provision remote-control credentials or
@@ -63,11 +64,14 @@ The complete skills, including references and agent metadata, are installed at:
 - `/var/jb/usr/lib/opencode/skills/opencode-ios`
 - `/var/jb/usr/lib/opencode/skills/mobile-use`
 - `/var/jb/usr/lib/iosremotebridge/skills/ios-computer-use`
+- `/var/jb/usr/lib/iosremotebridge-opencode/skills/mobile-use`
 - `/var/jb/usr/lib/ios-control-bridge/skills/ios-control-bridge`
 
 OpenCode discovers `mobile-use` by default for paired iPhone screen and input
 tasks. Start a fresh OpenCode process after upgrading. Device access uses the
-configured `iosremote` MCP server and existing iOSRemoteBridge pairing.
+configured `iosremote` MCP server. The dedicated OpenCode bridge uses its own
+pairing and listens on port `7444` by default. It can be installed alongside
+the main bridge. [OpenCode bridge setup](https://github.com/Justintunsday/iOSRemoteBridge/blob/d5a4cf067f584ff46c3d05f4f3fba60163400549/docs/OPENCODE_MOBILE_USE.md)
 
 For additional skills, OpenCode v2.4.3 accepts directories in its existing
 top-level `skills` array. Choose one visual skill for a given workflow if you
